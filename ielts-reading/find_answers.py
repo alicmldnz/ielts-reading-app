@@ -1,7 +1,12 @@
 import pdfplumber
 import re
+import sys
+import os
 
-pdf_path = 'IELTS Reading Test 310 – IELTS MASTER.pdf'
+pdf_path = sys.argv[1] if len(sys.argv) > 1 else 'IELTS Reading Test 310 – IELTS MASTER.pdf'
+
+# Get PDF name without extension for output file naming
+pdf_name = os.path.splitext(os.path.basename(pdf_path))[0]
 
 with pdfplumber.open(pdf_path) as pdf:
     full_text = ""
@@ -15,7 +20,8 @@ with pdfplumber.open(pdf_path) as pdf:
 last_part = full_text[-3000:]
 
 # Save to file to avoid encoding issues
-with open('last_part.txt', 'w', encoding='utf-8') as f:
+last_part_file = f'{pdf_name}_last_part.txt'
+with open(last_part_file, 'w', encoding='utf-8') as f:
     f.write(last_part)
 
 # Look for answer patterns
@@ -54,10 +60,11 @@ for line in lines:
                 answers[q_num] = answer
 
 # Write answers to file
-with open('answers.txt', 'w', encoding='utf-8') as f:
+answers_file = f'{pdf_name}_answers.txt'
+with open(answers_file, 'w', encoding='utf-8') as f:
     for q_num in sorted(answers.keys()):
         f.write(f"{q_num}: {answers[q_num]}\n")
         print(f"{q_num}: {answers[q_num]}")
 
-print(f"\nFound {len(answers)} answers. Written to answers.txt")
+print(f"\nFound {len(answers)} answers. Written to {answers_file}")
 

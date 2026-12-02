@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "setup-pdf-worker": "node -e \"const fs=require('fs');const path=require('path');const workerPath=path.join('node_modules','pdfjs-dist','build','pdf.worker.min.js');const publicPath=path.join('public','pdf.worker.min.js');if(fs.existsSync(workerPath)){fs.copyFileSync(workerPath,publicPath);console.log('PDF worker copied to public folder');}else{console.log('Worker file not found, downloading...');const https=require('https');const file=fs.createWriteStream(publicPath);https.get('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.js',r=>r.pipe(file).on('finish',()=>console.log('PDF worker downloaded')));}\""
   },
   "dependencies": {
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
